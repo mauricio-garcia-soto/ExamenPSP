@@ -1,3 +1,5 @@
+package Tema2;
+
 public class Tienda {
     int stock;
     public Tienda(int stock){

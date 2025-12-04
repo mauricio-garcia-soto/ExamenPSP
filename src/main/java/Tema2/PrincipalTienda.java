@@ -1,3 +1,5 @@
+package Tema2;
+
 import java.util.ArrayList;
 
 public class PrincipalTienda {

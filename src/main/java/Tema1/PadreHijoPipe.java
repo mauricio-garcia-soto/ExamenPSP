@@ -1,10 +1,12 @@
+package Tema1;
+
 import java.io.*;
 
 public class PadreHijoPipe {
     public static void main(String[] args) {
         try {
             // Comando para lanzar el proceso hijo
-            ProcessBuilder pb = new ProcessBuilder("java", "HijoPipe");
+            ProcessBuilder pb = new ProcessBuilder("java", "Tema1.HijoPipe");
             pb.redirectErrorStream(true);
 
             // Iniciar el proceso hijo

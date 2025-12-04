@@ -1,3 +1,5 @@
+package Tema2;
+
 public class ClienteTienda implements Runnable {
     Tienda tienda;
     int cantidad;

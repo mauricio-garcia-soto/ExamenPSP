@@ -1,6 +1,10 @@
+package Tema2;
+
 import java.util.Scanner;
 
-public class Main2 {
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+public class Main {
     public static void main(String[] args) {
         Scanner teclado= new Scanner(System.in);
         System.out.println("introduce la cantidad de trabajo");
@@ -9,26 +13,18 @@ public class Main2 {
         System.out.println("introduce la cantidad de hilos");
         int m = teclado.nextInt();
         teclado.nextLine();
-        Thread hilos[]= new Thread[m];
-        int bloque =(n+m-1)/m;
+        Thread[] hilos = new Thread[m];
         for (int i=0;i<m;i++){
-            int inicio=i*bloque;
-            int terminar= Math.min(inicio+bloque,n);
-            if (inicio>=n){
-                terminar=inicio;
-            }
-            hilos[i]= new HiloTrabajoBloque(i,inicio,terminar);
+            hilos[i]= new HiloTrabajo(i,n,m);
             hilos[i].start();
-
-
         }
         for (int i=0;i<m;i++){
             try {
                 hilos[i].join();
-            } catch (Exception e) {
+            } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-        }
 
+        }
+        }
     }
-}

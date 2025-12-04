@@ -1,3 +1,5 @@
+package Tema2;
+
 public class HiloTrabajo extends Thread {
     private int threadId;
     private int n;
